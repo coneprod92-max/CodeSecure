@@ -1,4 +1,4 @@
-﻿
+
 import { db } from "./config.js";
 import {
   doc,
@@ -10,7 +10,7 @@ const msg = document.getElementById("resultMessage");
 const box = document.getElementById("resultBox");
 
 const translate = key =>
-  window.TicketCheckI18n?.t(key) || key;
+  window.CodeSecureI18n?.t(key) || key;
 
 form.addEventListener("submit", async event => {
   event.preventDefault();

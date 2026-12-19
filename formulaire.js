@@ -1,4 +1,4 @@
-﻿
+
 import { db } from "./config.js";
 import {
   collection,
@@ -11,7 +11,7 @@ const form = document.getElementById("ticketForm");
 const message = document.getElementById("formMessage");
 
 const translate = key =>
-  window.TicketCheckI18n?.t(key) || key;
+  window.CodeSecureI18n?.t(key) || key;
 
 const params = new URLSearchParams(window.location.search);
 const requestedType = params.get("type");

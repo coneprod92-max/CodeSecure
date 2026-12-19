@@ -5,8 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#041020">
-<meta name="description" content="TicketCheck : soumettez votre demande de vérification de ticket prépayé simplement et gratuitement.">
-<title>TicketCheck — Vérification de tickets en ligne</title>
+<meta name="description" content="CodeSecure : soumettez votre demande de vérification de ticket pour plus de  sécuriter simplement et gratuitement.">
+<title>CodeSecure — Sécurisez et vérifiez vos tickets en toute confiance</title>
 <link rel="stylesheet" href="style.css">
 
 <style>
@@ -203,9 +203,9 @@ footer .brand { min-width: 0; }
 
 <header class="navbar">
 <a class="brand" href="index.html">
-    <span class="brand-mark">TC</span>
+    <span class="brand-mark">CS</span>
     <span class="brand-text">
-        <strong>Ticket<span>Check</span></strong>
+        <strong>Code<span>Secure</span></strong>
         <small data-i18n="footer">Vérification de tickets en ligne</small>
     </span>
 </a>
@@ -406,7 +406,7 @@ footer .brand { min-width: 0; }
 <section class="reviews-section" id="avis">
     <div class="reviews-heading">
         <div class="section-number"><span>03</span><i></i></div>
-        <h2 data-i18n="reviewsTitle">Ils parlent de TicketCheck</h2>
+        <h2 data-i18n="reviewsTitle">Ils parlent de CodeSecure</h2>
         <p data-i18n="reviewsDescription">La simplicité et la rapidité au cœur de notre service.</p>
     </div>
 
@@ -424,7 +424,7 @@ footer .brand { min-width: 0; }
         <article class="review-card">
             <div class="review-stars">★★★★★</div>
             <h3 data-i18n="practical">Un outil très pratique !</h3>
-            <p data-i18n="practicalDesc">TicketCheck permet de transmettre une demande facilement et de consulter son résultat en ligne.</p>
+            <p data-i18n="practicalDesc">CodeSecure permet de transmettre une demande facilement et de consulter son résultat en ligne.</p>
         </article>
         <article class="review-card">
             <div class="review-stars">★★★★★</div>
@@ -443,13 +443,13 @@ footer .brand { min-width: 0; }
 <!-- PIED DE PAGE -->
 <footer id="contact">
     <a class="brand" href="index.html">
-        <span class="brand-mark">TC</span>
+        <span class="brand-mark">CS</span>
         <span class="brand-text">
-            <strong>Ticket<span>Check</span></strong>
+            <strong>Code<span>Secure</span></strong>
             <small data-i18n="footer">Vérification de tickets en ligne</small>
         </span>
     </a>
-    <p>© 2026 TicketCheck — <span data-i18n="footer">Service gratuit de vérification</span></p>
+    <p>© 2026 CodeSecure — <span data-i18n="footer">Service gratuit de vérification</span></p>
     <div class="footer-trust">
         <span>♢ <span data-i18n="freeWord">100% Gratuit</span></span>
         <span>▣ <span data-i18n="secure">Sécurisé</span></span>
@@ -472,7 +472,7 @@ const box = document.getElementById("homeResultBox");
 const submitButton = document.getElementById("homeTrackingButton");
 
 const translate = key =>
-    window.TicketCheckI18n?.t(key) || key;
+    window.CodeSecureI18n?.t(key) || key;
 
 const trackingTranslations = {
     fr: {
@@ -534,7 +534,7 @@ const trackingTranslations = {
 
 function getTrackingWords() {
     const language =
-        localStorage.getItem("ticketcheck_language") ||
+        localStorage.getItem("CodeSecure_language") ||
         document.documentElement.lang ||
         "fr";
 
@@ -555,7 +555,7 @@ function applyTrackingLanguage() {
 }
 
 applyTrackingLanguage();
-window.addEventListener("ticketcheck:languageChanged", applyTrackingLanguage);
+window.addEventListener("CodeSecure:languageChanged", applyTrackingLanguage);
 
 /* Normalise le contact pour tolérer les espaces, tirets et différences de casse. */
 function normalizeContact(value) {
@@ -638,7 +638,7 @@ form.addEventListener("submit", async event => {
                 ${escapeHtml(statusLabel)}
             </div>
 
-            <h3>${escapeHtml(r.provider || "TicketCheck")}</h3>
+            <h3>${escapeHtml(r.provider || "CodeSecure")}</h3>
 
             <div class="home-result-message">
                 ${escapeHtml(resultMessage)}
