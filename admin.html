@@ -1,21 +1,493 @@
-﻿<!DOCTYPE html>
+﻿
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101329">
 <title>CodeSecure — Administration</title>
 <link rel="stylesheet" href="style.css">
+
+<style>
+:root {
+  --cs-dark: #101329;
+  --cs-dark-2: #191d3b;
+  --cs-purple: #7657f6;
+  --cs-purple-light: #eeeaff;
+  --cs-bg: #f5f6fc;
+  --cs-white: #ffffff;
+  --cs-text: #20233d;
+  --cs-muted: #8589a3;
+  --cs-border: #e9eaf2;
+  --cs-green: #159b72;
+  --cs-red: #e14e67;
+  --cs-orange: #d68a29;
+  --cs-radius: 18px;
+  --cs-shadow: 0 12px 35px rgba(28, 30, 70, .07);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--cs-bg);
+  color: var(--cs-text);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.navbar {
+  min-height: 76px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: var(--cs-dark);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #9277ff, #6342e8);
+  color: white;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  box-shadow: 0 5px 18px rgba(118,87,246,.35);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.brand-text strong {
+  font-size: 19px;
+  letter-spacing: -.6px;
+}
+
+.brand-text strong span {
+  color: #a995ff;
+}
+
+.brand-text small {
+  color: #a7a9c0;
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.free-btn,
+.submit-btn,
+.danger-btn {
+  border: 0;
+  border-radius: 11px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: .2s ease;
+}
+
+.free-btn {
+  padding: 11px 18px;
+  color: white;
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.15);
+}
+
+.free-btn:hover {
+  background: rgba(255,255,255,.18);
+}
+
+.form-page {
+  width: min(1120px, 92%);
+  margin: 42px auto 70px;
+}
+
+.form-card {
+  width: 100%;
+  padding: 36px;
+  background: var(--cs-white);
+  border: 1px solid var(--cs-border);
+  border-radius: 24px;
+  box-shadow: var(--cs-shadow);
+}
+
+#loginBox {
+  max-width: 480px;
+  margin: 30px auto;
+  padding: 35px;
+  border: 1px solid var(--cs-border);
+  border-radius: 22px;
+  background: white;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--cs-purple);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.7px;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cs-purple);
+}
+
+h1 {
+  margin: 13px 0 10px;
+  color: var(--cs-dark);
+  font-size: clamp(27px, 4vw, 36px);
+  letter-spacing: -1.2px;
+}
+
+h2 {
+  margin: 12px 0;
+  color: var(--cs-dark);
+  font-size: 23px;
+  letter-spacing: -.6px;
+}
+
+.admin-intro,
+#adminManagement > p {
+  color: var(--cs-muted);
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.field {
+  margin: 20px 0;
+}
+
+.field label,
+.admin-actions label {
+  display: block;
+  margin-bottom: 9px;
+  color: #454963;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.field input,
+.admin-actions select,
+.admin-actions textarea {
+  width: 100%;
+  padding: 14px 15px;
+  border: 1px solid var(--cs-border);
+  border-radius: 11px;
+  background: #fafaff;
+  color: var(--cs-text);
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: .2s;
+}
+
+.field input:focus,
+.admin-actions select:focus,
+.admin-actions textarea:focus {
+  border-color: var(--cs-purple);
+  box-shadow: 0 0 0 3px rgba(118,87,246,.1);
+  background: white;
+}
+
+.submit-btn {
+  padding: 14px 20px;
+  color: white;
+  background: linear-gradient(135deg, #8061fa, #6242df);
+  box-shadow: 0 7px 17px rgba(118,87,246,.2);
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(118,87,246,.3);
+}
+
+#loginForm .submit-btn,
+.admin-add .submit-btn {
+  width: 100%;
+}
+
+.form-message {
+  color: var(--cs-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.form-message.error {
+  color: var(--cs-red);
+}
+
+.form-message.success {
+  color: var(--cs-green);
+}
+
+#requests {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.admin-item {
+  min-width: 0;
+  padding: 23px;
+  border: 1px solid var(--cs-border);
+  border-radius: 17px;
+  background: white;
+  box-shadow: 0 5px 18px rgba(28,30,70,.035);
+  transition: .2s;
+}
+
+.admin-item:hover {
+  border-color: #d8d0ff;
+  box-shadow: var(--cs-shadow);
+  transform: translateY(-2px);
+}
+
+.admin-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 17px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--cs-border);
+}
+
+.ref {
+  color: var(--cs-purple);
+  font-size: 14px;
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+
+.admin-item-head small,
+.admin-user-row small {
+  display: block;
+  margin-top: 6px;
+  color: var(--cs-muted);
+  font-size: 11px;
+}
+
+.status-badge {
+  display: inline-block;
+  flex-shrink: 0;
+  padding: 7px 10px;
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 800;
+  background: #f0eff6;
+  color: #68647d;
+}
+
+.status-pending {
+  color: #a96c12;
+  background: #fff4df;
+}
+
+.status-processing {
+  color: #6250d9;
+  background: #eeeaff;
+}
+
+.status-verified {
+  color: #12835f;
+  background: #e2f7ef;
+}
+
+.status-rejected {
+  color: #cf3d59;
+  background: #ffebef;
+}
+
+.admin-item p {
+  color: #626680;
+  font-size: 13px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.admin-item p b {
+  color: var(--cs-dark);
+}
+
+.admin-actions {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--cs-border);
+}
+
+.admin-actions textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.admin-actions .submit-btn {
+  width: 100%;
+}
+
+#adminManagement {
+  margin-top: 45px;
+  padding: 28px;
+  border: 1px solid #e5e0ff;
+  border-radius: 19px;
+  background: linear-gradient(145deg, #fbfaff, #f5f3ff);
+}
+
+#adminManagement .admin-add {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 18px;
+  margin-top: 20px;
+}
+
+#adminManagement .admin-add .submit-btn {
+  grid-column: 1 / -1;
+}
+
+#admins {
+  margin-top: 20px;
+}
+
+.admin-user-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 16px;
+  margin-top: 10px;
+  border: 1px solid var(--cs-border);
+  border-radius: 12px;
+  background: white;
+}
+
+.admin-user-row b {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.admin-owner {
+  padding: 7px 11px;
+  color: #6242df;
+  background: var(--cs-purple-light);
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.danger-btn {
+  padding: 9px 13px;
+  color: #d83d58;
+  background: #fff0f2;
+}
+
+.danger-btn:hover {
+  color: white;
+  background: var(--cs-red);
+}
+
+@media (max-width: 760px) {
+  .navbar {
+    padding: 0 5%;
+  }
+
+  .form-page {
+    margin-top: 22px;
+  }
+
+  .form-card {
+    padding: 22px 16px;
+    border-radius: 18px;
+  }
+
+  #loginBox {
+    padding: 24px 18px;
+    margin: 10px auto;
+  }
+
+  #requests {
+    grid-template-columns: 1fr;
+  }
+
+  #adminManagement {
+    padding: 20px 15px;
+  }
+
+  #adminManagement .admin-add {
+    grid-template-columns: 1fr;
+  }
+
+  #adminManagement .admin-add .submit-btn {
+    grid-column: auto;
+  }
+
+  .admin-item {
+    padding: 18px;
+  }
+
+  .brand-text strong {
+    font-size: 17px;
+  }
+
+  .free-btn {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+  }
+
+  .brand-text small {
+    font-size: 9px;
+  }
+
+  .admin-item-head {
+    flex-direction: column;
+  }
+}
+</style>
 </head>
+
 <body>
 
 <header class="navbar">
   <a class="brand" href="index.html">
-    <span class="brand-mark">TC</span>
+    <span class="brand-mark">CS</span>
     <span class="brand-text">
-      <strong>Ticket<span>Check</span></strong>
-      <small>Administration</small>
+      <strong>Code<span>Secure</span></strong>
+      <small>Centre d'administration</small>
     </span>
   </a>
+
   <button class="free-btn" id="logoutBtn" style="display:none">
     Déconnexion
   </button>
@@ -25,37 +497,42 @@
 <section class="form-card">
 
 <div id="loginBox">
-  <span class="eyebrow">ESPACE ADMIN</span>
-  <h1>Connexion</h1>
+  <span class="eyebrow">ESPACE SÉCURISÉ</span>
+  <h1>Bienvenue</h1>
+  <p class="admin-intro">
+    Connectez-vous à votre espace d'administration CodeSecure
+    pour gérer les demandes de vérification.
+  </p>
 
   <form id="loginForm">
     <div class="field">
-      <label for="email">Email</label>
-      <input id="email" type="email" value="coneprod92@gmail.com" required>
+      <label for="email">Adresse e-mail</label>
+      <input id="email" type="email" value="coneprod92@gmail.com" placeholder="admin@exemple.com" required>
     </div>
 
     <div class="field">
       <label for="password">Mot de passe</label>
-      <input id="password" type="password" required>
+      <input id="password" type="password" placeholder="Votre mot de passe" required>
     </div>
 
-    <button class="submit-btn" type="submit">Se connecter</button>
+    <button class="submit-btn" type="submit">Accéder à mon espace →</button>
     <p id="loginMessage" class="form-message"></p>
   </form>
 </div>
 
 <div id="dashboard" style="display:none">
-  <span class="eyebrow">TABLEAU DE BORD</span>
-  <h1>Demandes reçues</h1>
+  <span class="eyebrow">VOTRE ESPACE DE GESTION</span>
+  <h1>Demandes de vérification</h1>
   <p class="admin-intro">
-    Les administrateurs autorisés peuvent consulter et traiter toutes les demandes.
+    Retrouvez les demandes reçues, vérifiez les informations
+    et transmettez les résultats aux clients.
   </p>
 
   <div id="requests" class="admin-list"></div>
 
   <section id="adminManagement" class="admin-management" style="display:none">
-    <span class="eyebrow">ADMINISTRATION</span>
-    <h2>Gérer les administrateurs</h2>
+    <span class="eyebrow">GESTION DES ACCÈS</span>
+    <h2>Administrateurs</h2>
 
     <p>
       L'utilisateur doit d'abord être créé dans Firebase Authentication.
@@ -73,7 +550,7 @@
         <input id="newAdminUid" type="text" placeholder="UID de l'utilisateur Firebase" required>
       </div>
 
-      <button class="submit-btn" type="submit">Ajouter l'administrateur</button>
+      <button class="submit-btn" type="submit">+ Ajouter un administrateur</button>
     </form>
 
     <p id="adminMessage" class="form-message"></p>
